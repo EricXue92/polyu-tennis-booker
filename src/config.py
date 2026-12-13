@@ -169,9 +169,9 @@ TRIGGER_TIME_HKT = time(8, 30, 0)
 # exits 0 (so the watchdog sees a successful run and stays quiet); a dry run
 # still works. The slot rules above are untouched — resume by setting False.
 #
-# Paused 2026-11-22 at the owner's request: the courts are closed for the
-# exam period. Resume only when the owner says the exams are over.
-BOOKING_PAUSED = True
+# Paused 2026-11-22 → 2026-12-13 for the exam period (courts closed); resumed
+# at the owner's request, first booking run 2026-12-14 for target 2026-12-21.
+BOOKING_PAUSED = False
 
 
 class _Pending:
