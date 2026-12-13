@@ -9,12 +9,13 @@ morning at 08:30 HKT. Runs as a GitHub Actions `workflow_dispatch` job
 triggered daily by a Cloudflare Worker (entrypoint `book-tennis`, defined in
 `pyproject.toml`).
 
-**Booking is PAUSED since 2026-11-22** (`BOOKING_PAUSED = True` in
-`src/config.py`): the courts are closed for the exam period, so the daily run
-logs `booking is paused` and exits 0 without logging in, booking or emailing.
-The Worker still triggers it and the watchdog stays quiet. Resume — only when
-the owner says the exams are over — by setting it to `False` on main; a dry
-run is not paused, so verify login with one first.
+**Booking is active.** It was paused 2026-11-22 → 2026-12-13 for the exam
+period (`BOOKING_PAUSED` in `src/config.py`) and resumed at the owner's
+request; the first run after the pause is 2026-12-14, target 2026-12-21. To
+pause again for a closure, set `BOOKING_PAUSED = True` on main: the daily run
+then logs `booking is paused` and exits 0 without logging in, booking or
+emailing, while the Worker still triggers it and the watchdog stays quiet. A
+dry run is not paused, so verify login with one before resuming.
 
 ## Commands
 
